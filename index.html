@@ -73,6 +73,18 @@
 </header>
 
 <a class="play" href="https://play.google.com/store/apps/details?id=com.aj.taptrack&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dbio%26utm_campaign%3Dhome">Get it on Google Play</a>
+<script>
+  // ?from=<site> on a profile link: tell Play which site the visitor came from.
+  (function () {
+    var ok = ["instagram", "pinterest", "tiktok", "facebook", "youtube", "x", "linkedin", "threads"];
+    var from = new URLSearchParams(window.location.search).get("from");
+    if (!from || ok.indexOf(from) < 0) return;
+    var links = document.querySelectorAll('a[href*="play.google.com/store/apps/details"]');
+    for (var i = 0; i < links.length; i++) {
+      links[i].href = links[i].getAttribute("href").replace(/utm_source%3D[^%&]*/, "utm_source%3D" + from);
+    }
+  })();
+</script>
 
 <h2>What Quick Tick does</h2>
 <p>Quick Tick is an Android app for keeping count of anything: coffee, workouts, phone pickups, glasses of water. Tap once and it's logged. Use it for habits you're building, habits you're breaking, or anything you're simply curious about. Milestones count the time since you last did something you're cutting out, and countdowns count the days to something coming up.</p>

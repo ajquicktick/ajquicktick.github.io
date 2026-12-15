@@ -44,7 +44,14 @@
 <script>
   (function () {
     var ref = "utm_source%3Dinstagram%26utm_medium%3Dstory%26utm_campaign%3Dsticker";
+    // ?from=<site> on a profile link: tell Play which site the visitor came from.
+    var ok = ["instagram", "pinterest", "tiktok", "facebook", "youtube", "x", "linkedin", "threads"];
+    var from = new URLSearchParams(window.location.search).get("from");
+    if (from && ok.indexOf(from) >= 0) {
+      ref = ref.replace(/utm_source%3D[^%&]*/, "utm_source%3D" + from);
+    }
     var web = "https://play.google.com/store/apps/details?id=com.aj.taptrack&referrer=" + ref;
+    document.getElementById("play").href = web;
     if (/android/i.test(navigator.userAgent)) {
       var app = "intent://details?id=com.aj.taptrack&referrer=" + ref +
         "#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=" +
