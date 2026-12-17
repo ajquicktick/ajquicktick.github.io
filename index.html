@@ -76,7 +76,7 @@
 <script>
   // ?from=<site> on a profile link: tell Play which site the visitor came from.
   (function () {
-    var ok = ["instagram", "pinterest", "tiktok", "facebook", "youtube", "x", "linkedin", "threads"];
+    var ok = ["instagram", "pinterest", "tiktok", "facebook", "youtube", "x", "linkedin", "threads", "bluesky"];
     var from = new URLSearchParams(window.location.search).get("from");
     if (!from || ok.indexOf(from) < 0) return;
     var links = document.querySelectorAll('a[href*="play.google.com/store/apps/details"]');
